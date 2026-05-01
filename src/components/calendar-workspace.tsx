@@ -59,14 +59,6 @@ function formatDateTime(value: string) {
   }).format(new Date(value));
 }
 
-function formatTime(value: string) {
-  return new Intl.DateTimeFormat("ko-KR", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(new Date(value));
-}
-
 function buildMonthDays() {
   const firstDay = new Date(viewYear, viewMonth, 1);
   const start = new Date(firstDay);
@@ -235,7 +227,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
   return (
     <main className="min-h-screen bg-[#eef2fb] text-slate-950">
       <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-3 py-4 sm:px-5 lg:px-8">
-        <header className="mb-4 flex flex-col gap-4 rounded-2xl border border-white/70 bg-white/82 px-4 py-4 shadow-[0_22px_80px_rgba(80,99,140,0.12)] backdrop-blur sm:px-6">
+        <header className="mb-4 flex flex-col gap-4 rounded-lg border border-white/70 bg-white/82 px-4 py-4 shadow-[0_22px_80px_rgba(80,99,140,0.12)] backdrop-blur sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <span className="flex size-11 items-center justify-center rounded-full bg-[#6d93d6] text-white shadow-sm">
@@ -367,14 +359,14 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
           </div>
 
           {status ? (
-            <div className="rounded-xl border border-[#dbe7ff] bg-[#f7faff] px-4 py-2 text-sm text-slate-700">
+            <div className="rounded-lg border border-[#dbe7ff] bg-[#f7faff] px-4 py-2 text-sm text-slate-700">
               {status}
             </div>
           ) : null}
 
           {shareUrl ? (
             <a
-              className="flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
+              className="flex min-w-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
               href={shareUrl}
               rel="noreferrer"
               target="_blank"
@@ -386,7 +378,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
         </header>
 
         <section className="grid flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-          <div className="overflow-hidden rounded-3xl border border-white/70 bg-white shadow-[0_22px_80px_rgba(80,99,140,0.12)]">
+          <div className="overflow-hidden rounded-lg border border-white/70 bg-white shadow-[0_22px_80px_rgba(80,99,140,0.12)]">
             <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-6">
               <div>
                 <p className="text-sm font-medium text-slate-400">2025</p>
@@ -477,7 +469,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
             </div>
           </div>
 
-          <aside className="rounded-3xl border border-white/70 bg-white p-4 shadow-[0_22px_80px_rgba(80,99,140,0.12)]">
+          <aside className="rounded-lg border border-white/70 bg-white p-4 shadow-[0_22px_80px_rgba(80,99,140,0.12)]">
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#7b8fbd]">
@@ -490,7 +482,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
 
             {selectedEvent ? (
               <div className="space-y-4">
-                <div className="rounded-2xl border border-slate-100 bg-[#f8faff] p-4">
+                <div className="rounded-lg border border-slate-100 bg-[#f8faff] p-4">
                   <div className="mb-3 flex items-center gap-2">
                     <span
                       className="size-3 rounded-full"
@@ -509,7 +501,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
                 </div>
 
                 {selectedEvent.description ? (
-                  <p className="rounded-2xl border border-slate-100 p-4 text-sm leading-6 text-slate-600">
+                  <p className="rounded-lg border border-slate-100 p-4 text-sm leading-6 text-slate-600">
                     {selectedEvent.description}
                   </p>
                 ) : null}
@@ -517,7 +509,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
                 <div className="space-y-2">
                   {selectedEvent.linkUrl ? (
                     <a
-                      className="flex min-w-0 items-center gap-2 rounded-xl border border-slate-100 px-3 py-2 text-sm hover:bg-slate-50"
+                      className="flex min-w-0 items-center gap-2 rounded-lg border border-slate-100 px-3 py-2 text-sm hover:bg-slate-50"
                       href={selectedEvent.linkUrl}
                       rel="noreferrer"
                       target="_blank"
@@ -528,7 +520,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
                   ) : null}
                   {selectedEvent.youtubeUrl ? (
                     <a
-                      className="flex min-w-0 items-center gap-2 rounded-xl border border-slate-100 px-3 py-2 text-sm hover:bg-slate-50"
+                      className="flex min-w-0 items-center gap-2 rounded-lg border border-slate-100 px-3 py-2 text-sm hover:bg-slate-50"
                       href={selectedEvent.youtubeUrl}
                       rel="noreferrer"
                       target="_blank"
@@ -542,16 +534,16 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
-                  <span className="rounded-xl border border-slate-100 px-3 py-2 text-center text-xs font-semibold text-slate-500">
+                  <span className="rounded-lg border border-slate-100 px-3 py-2 text-center text-xs font-semibold text-slate-500">
                     {selectedEvent.visibility}
                   </span>
-                  <span className="rounded-xl border border-slate-100 px-3 py-2 text-center text-xs font-semibold text-slate-500">
+                  <span className="rounded-lg border border-slate-100 px-3 py-2 text-center text-xs font-semibold text-slate-500">
                     {selectedEvent.isGoogleSynced ? "Google synced" : "Local"}
                   </span>
                 </div>
               </div>
             ) : (
-              <p className="rounded-2xl border border-slate-100 bg-slate-50 p-4 text-sm text-slate-500">
+              <p className="rounded-lg border border-slate-100 bg-slate-50 p-4 text-sm text-slate-500">
                 선택된 일정이 없습니다.
               </p>
             )}
@@ -566,7 +558,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
           aria-modal="true"
         >
           <form
-            className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-5 shadow-2xl sm:p-6"
+            className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white p-5 shadow-2xl sm:p-6"
             onSubmit={submitEvent}
           >
             <div className="mb-5 flex items-start justify-between gap-3">
@@ -590,7 +582,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
               <label className="grid gap-1.5 text-sm font-semibold">
                 제목
                 <input
-                  className="h-11 rounded-xl border border-slate-200 bg-white px-3 font-normal outline-none focus:border-[#6d93d6]"
+                  className="h-11 rounded-lg border border-slate-200 bg-white px-3 font-normal outline-none focus:border-[#6d93d6]"
                   autoFocus
                   onChange={(event) =>
                     setForm((current) => ({
@@ -607,7 +599,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
                 <label className="grid gap-1.5 text-sm font-semibold">
                   시작
                   <input
-                    className="h-11 rounded-xl border border-slate-200 bg-white px-3 font-normal outline-none focus:border-[#6d93d6]"
+                    className="h-11 rounded-lg border border-slate-200 bg-white px-3 font-normal outline-none focus:border-[#6d93d6]"
                     onChange={(event) =>
                       setForm((current) => ({
                         ...current,
@@ -622,7 +614,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
                 <label className="grid gap-1.5 text-sm font-semibold">
                   종료
                   <input
-                    className="h-11 rounded-xl border border-slate-200 bg-white px-3 font-normal outline-none focus:border-[#6d93d6]"
+                    className="h-11 rounded-lg border border-slate-200 bg-white px-3 font-normal outline-none focus:border-[#6d93d6]"
                     onChange={(event) =>
                       setForm((current) => ({
                         ...current,
@@ -638,7 +630,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
               <label className="grid gap-1.5 text-sm font-semibold">
                 카테고리
                 <select
-                  className="h-11 rounded-xl border border-slate-200 bg-white px-3 font-normal outline-none focus:border-[#6d93d6]"
+                  className="h-11 rounded-lg border border-slate-200 bg-white px-3 font-normal outline-none focus:border-[#6d93d6]"
                   onChange={(event) =>
                     setForm((current) => ({
                       ...current,
@@ -658,7 +650,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
               <label className="grid gap-1.5 text-sm font-semibold">
                 설명
                 <textarea
-                  className="min-h-24 resize-none rounded-xl border border-slate-200 bg-white px-3 py-2 font-normal outline-none focus:border-[#6d93d6]"
+                  className="min-h-24 resize-none rounded-lg border border-slate-200 bg-white px-3 py-2 font-normal outline-none focus:border-[#6d93d6]"
                   onChange={(event) =>
                     setForm((current) => ({
                       ...current,
@@ -673,7 +665,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
                 <label className="grid gap-1.5 text-sm font-semibold">
                   링크
                   <input
-                    className="h-11 rounded-xl border border-slate-200 bg-white px-3 font-normal outline-none focus:border-[#6d93d6]"
+                    className="h-11 rounded-lg border border-slate-200 bg-white px-3 font-normal outline-none focus:border-[#6d93d6]"
                     onChange={(event) =>
                       setForm((current) => ({
                         ...current,
@@ -688,7 +680,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
                 <label className="grid gap-1.5 text-sm font-semibold">
                   YouTube
                   <input
-                    className="h-11 rounded-xl border border-slate-200 bg-white px-3 font-normal outline-none focus:border-[#6d93d6]"
+                    className="h-11 rounded-lg border border-slate-200 bg-white px-3 font-normal outline-none focus:border-[#6d93d6]"
                     onChange={(event) =>
                       setForm((current) => ({
                         ...current,
@@ -702,7 +694,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
                 </label>
               </div>
 
-              <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1 text-sm font-semibold">
+              <div className="grid grid-cols-3 gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1 text-sm font-semibold">
                 {(["private", "partial", "public"] as const).map((value) => (
                   <button
                     className={cn(
@@ -724,7 +716,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
                 ))}
               </div>
 
-              <label className="flex items-center justify-between rounded-xl border border-slate-200 px-3 py-3 text-sm font-semibold">
+              <label className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-3 text-sm font-semibold">
                 <span className="flex items-center gap-2">
                   <Radio size={15} />
                   Google Calendar 동기화
@@ -743,7 +735,7 @@ export function CalendarWorkspace({ data }: CalendarWorkspaceProps) {
               </label>
 
               <button
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 text-sm font-bold text-white hover:bg-slate-800 disabled:opacity-50"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-slate-950 px-4 text-sm font-bold text-white hover:bg-slate-800 disabled:opacity-50"
                 disabled={isSubmitting}
                 type="submit"
               >
